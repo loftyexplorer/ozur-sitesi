@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esma'ya Özür</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Georgia", serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #2c3e50, #34495e);
+      color: white;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      padding: 20px;
+    }
+    .page {
+      display: none;
+      animation: fadeIn 0.7s ease;
+    }
+    .active {
+      display: block;
+    }
+    button {
+      margin-top: 20px;
+      background: #e74c3c;
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: white;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #c0392b;
+      transform: scale(1.05);
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 26px;
+      color: #f1c40f;
+    }
+    p {
+      font-size: 20px;
+      line-height: 1.6;
+    }
+    #randomMessage {
+      margin-top: 20px;
+      font-size: 18px;
+      min-height: 40px;
+      color: #ecf0f1;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sayfa 1 -->
+    <div class="page active">
+      <h1>Sevgilim Esma 💛</h1>
+      <p>Sensiz geçen bir gün, bana en büyük cezadır.  
+      Özür dilerim canımın içi 💕</p>
+      <button onclick="nextPage()">Devam Et ❤️</button>
+    </div>
+
+    <!-- Sayfa 2 -->
+    <div class="page">
+      <h1>Hayatımın Anlamı 🌹</h1>
+      <p>Sana kırgın olmanı asla istemem...  
+      Hatalarım için affına sığınıyorum 🙏</p>
+      <button onclick="nextPage()">Devam Et ❤️</button>
+    </div>
+
+    <!-- Sayfa 3 -->
+    <div class="page">
+      <h1>Gözlerimin Sultanı ✨</h1>
+      <p>Sen gülünce dünya güzelleşiyor.  
+      Beni affet, seni incitmek istemem 💔</p>
+      <button onclick="nextPage()">Devam Et ❤️</button>
+    </div>
+
+    <!-- Sayfa 4 (Şiir + Özür Butonu) -->
+    <div class="page">
+      <h1>Senin İçin Bir Şiir 📖</h1>
+      <p>
+        Kalbimde açan tek çiçeksin,<br>
+        Gönlümde yankılanan tek hece.<br>
+        Hatalarım olsa da sevgilim,<br>
+        Sonsuza dek seveceğim sadece seni. 💛
+      </p>
+      <p style="margin-top:30px; font-size:18px;">
+        Sevgilim eğer buraya kadar geldiysen senden gerçekten ama gerçekten özür dilerim.  
+        O gece bir hata yaptım, bunun için özür dilerim...
+      </p>
+      <button onclick="showRandomMessage()">Beni Lütfen Affet ❤️</button>
+      <div id="randomMessage"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentPage = 0;
+    const pages = document.querySelectorAll(".page");
+
+    function nextPage() {
+      pages[currentPage].classList.remove("active");
+      currentPage++;
+      if (currentPage < pages.length) {
+        pages[currentPage].classList.add("active");
+      }
+    }
+
+    const messages = [
+      "Affet beni sevgilim, sensiz bir hayat düşünemem 💕",
+      "Kalbimin en güzel yanı sensin 🌹",
+      "Sana kırgın olmanı istemem, hatamı telafi edeceğim 🙏",
+      "Sonsuza kadar yanında olacağım 💛",
+      "Sen gülünce dünya güzelleşiyor ✨",
+      "Özür dilerim, seni çok seviyorum ❤️"
+    ];
+
+    function showRandomMessage() {
+      const msgBox = document.getElementById("randomMessage");
+      const random = Math.floor(Math.random() * messages.length);
+      msgBox.innerText = messages[random];
+    }
+  </script>
+</body>
+</html>
+```
